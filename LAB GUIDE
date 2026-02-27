@@ -1,5 +1,16 @@
 Lab Guide
 
+Legal & Ethical Disclaimer
+IMPORTANT: This repository and the documented procedures are for educational and authorized security testing purposes only. 
+
+Authorization: Never use these tools or techniques on any network, device, or infrastructure without explicit, written permission from the owner.
+
+Legality: Unauthorized access to a computer network is a federal crime under the Computer Fraud and Abuse Act (CFAA) in the United States and similar laws globally.
+
+Liability: The author of this repository assumes no liability for any misuse of this information. You are 100% responsible for your own actions.
+
+Best Practices: Always conduct wireless audits in a controlled laboratory environment using hardware you own.
+
 1. Prepare the VM.
 
    VMWare is the software used in this lab. You can select the respective options if you choose to use another hypervisor.
