@@ -7,6 +7,7 @@ Lab Guide
    - Go into the settings of the Kali Linux VM and find the Network Adapter tab. Select it and ensure your Network   
      Connectiom is set to NAT or Host-Only. Both options should work, but for this lab, selecting NAT is advised as that 
      was the setting in which the lab was originally conducted.
+
    - Next, select USB Controller. Set USB compatibility to USB 2.0 or 3.1. If your adapter is unable to communicate with 
      your VM, it is advised that you select another USB version and retry.
 
