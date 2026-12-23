@@ -13,10 +13,10 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
 1. Prepare the VM.
 
-   VMWare is the software used in this lab. You can select the respective options if you choose to use another hypervisor.
+   VMware is the software used in this lab. Select the appropriate options if you choose to use another hypervisor.
 
    - Go into the settings of the Kali Linux VM and find the Network Adapter tab. Select it and ensure your Network   
-     Connectiom is set to NAT or Host-Only. Both options should work, but for this lab, selecting NAT is advised as that 
+     Connection is set to NAT or Host-Only. Both options should work, but for this lab, selecting NAT is advised as that 
      was the setting in which the lab was originally conducted.
 
    - Next, select USB Controller. Set USB compatibility to USB 2.0 or 3.1. If your adapter is unable to communicate with 
@@ -25,14 +25,14 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
 2. Boot up Kali Linux. 
 
-   - Wait for it to fully load up. Once it is fully loaded, plug in your Wi-Fi adapter.
+   - Wait for it to load up fully. Once it is fully loaded, plug in your Wi-Fi adapter.
 
-   - Once your adapter is plugged in, you will be met with a VMWare pop-up: New USB Device Detected.
-     Select Connect to a virtual machine and then choose the name of your Kali linux VM. Hit OK when you are finished.
-     If you received no pop-up, check the bottom right of your VMWare window. You should see a few icons. Check if one of 
-     them resembles a USB 2.0, 3.1, etc. If you see this, left-click it and then select Connect (disconnect from host). 
+   - Once your adapter is plugged in, you will be met with a VMware pop-up: New USB Device Detected.
+     Select Connect to a virtual machine and then choose the name of your Kali Linux VM. Hit OK when you are finished.
+     If you received no pop-up, check the bottom right of your VMware window. You should see a few icons. Check if one of 
+     them resembles USB 2.0, 3.1, etc. If you see this, left-click it and then select Connect (disconnect from host). 
 
-   - Return to your Kali VM and log in. Open a terminal and type `iwconfig` .
+   - Return to your Kali VM and log in. Open a terminal and type `iwconfig`.
      This allows you to confirm the wireless adapter is properly connected. To confirm this, look for wlan0 among the 
      listed. Yours may be named differently. If so, search for IEEE 802.11 next to any of the listed interfaces. Locate the  
      one with those details next to it, and note the interface.
@@ -40,7 +40,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
  3. Switch to Monitor Mode.
 
-    - Execute command `sudo airmon-ng start [YOUR INTERFACE]`
+    - Execute the command `sudo airmon-ng start [YOUR INTERFACE].`
 
     - Execute `iwconfig` and execute. Search for your interface and confirm the Mode is on Monitor. Be aware that your  
       interface may be appended with mon. Ensure you use the new name for your interface.
@@ -60,13 +60,13 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
      - Next, note the MAC Address of your router. 
 
-     - Execute the command `sudo airodump-ng [YOUR INTERFACE]`
+     - Execute the command `sudo airodump-ng [YOUR INTERFACE].`
 
-     - Pay attention to the right-most column (ESSID). 
+     - Pay attention to the rightmost column (ESSID). 
        Begin searching for the name of your network in the ESSID column. 
 
      - Once you have located the name of your network, hit Ctrl+c to stop airodump. Confirm you have the correct network by 
-       looking at the BSSID (left-most column). Compare the BSSID from airodump-ng to your actual router MAC address. The BSSID in airodump-ng may be slightly off from your actual MAC address.
+       looking at the BSSID (leftmost column). Compare the BSSID from airodump-ng to your actual router MAC address. The BSSID in airodump-ng may be slightly off from your actual MAC address.
 
 
        Example:
@@ -78,7 +78,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
      - Take note of the MAC from the listing
 
-     - Execute command `sudo airodump-ng --bssid [MAC FROM LISTING] [YOUR INTERFACE]`
+     - Execute the command `sudo airodump-ng --bssid [MAC FROM LISTING] [YOUR INTERFACE]`
 
 
      Example:
@@ -96,7 +96,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
    - Open a second terminal session. 
 
-   - In the second terminal session execute command `sudo aireplay-ng --deauth 1 -a [MAC FROM LISTING] [YOUR INTERFACE]`
+   - In the second terminal session, execute the command `sudo aireplay-ng --deauth 1 -a [MAC FROM LISTING] [YOUR INTERFACE]`
      This command will broadcast a single deauthentication packet across devices on your network. 
 
    - Take note of the channel in use.
@@ -125,7 +125,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
 
      This will create 5 files by default. In this particular example, we will create them on our desktop with the name   
-     "capture". We will hone the monitoring to only the single channel instead of channel hopping, which woudl've been done
+     "capture". We will hone the monitoring to only the single channel instead of channel hopping, which would've been done
      by default.
 
    - Once the command is executed, pay attention to the left-most part of line one. You should see an empty space to the
@@ -141,10 +141,10 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
      Take note of the location.
     - Return to your second terminal. 
 
-    - Execute command 'sudo aireplay-ng --deauth 0 -a [MAC FROM LISTING] [YOUR INTERFACE]` You may receive an error reading
+    - Execute the command 'sudo aireplay-ng --deauth 0 -a [MAC FROM LISTING] [YOUR INTERFACE]'. You may receive an error reading
       similar to "wlan0mon is on channel 10, but the AP uses channel 6." This means the channel switched, and we'll have to 
-      return to terminal one, cancel the monitoring (ctrl+c), and reexecute with the new channel number in place of the old.
-      You'll know when the command is executed successfully when you see output similar to:
+      return to terminal one, cancel the monitoring (Ctrl+C), and re-execute with the new channel number in place of the old.
+      You'll know the command is executed successfully when you see output similar to:
 
       Example:
 
@@ -157,6 +157,6 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
        WPA handshake: [MAC FROM LISTING]
 
-    - Once you see this, you may hit Ctrl+c on both terminals to get the monitoring and broadcasting.
+    - Once you see this, you may hit Ctrl+c on both terminals to stop the monitoring and broadcasting.
 
 You have successfully captured a WPA Handshake.
