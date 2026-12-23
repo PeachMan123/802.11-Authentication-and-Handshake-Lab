@@ -41,7 +41,7 @@ Because this process is performed offline:
 The actual severity depends on the strength of the Wi-Fi password.
 
 | Password Strength     | Risk Level |
-|
+| --- | --- |
 | Weak / Common         | High       |
 | 8–10 characters       | Moderate   |
 | 12+ random characters | Low        |
