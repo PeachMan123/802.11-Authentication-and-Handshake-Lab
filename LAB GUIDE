@@ -40,9 +40,9 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
  3. Switch to Monitor Mode.
 
-    - Execute the command `sudo airmon-ng start [YOUR INTERFACE].`
+    - Execute the command `sudo airmon-ng start [YOUR INTERFACE]`.
 
-    - Execute `iwconfig` and execute. Search for your interface and confirm the Mode is on Monitor. Be aware that your  
+    - Execute `iwconfig`. Search for your interface and confirm the Mode is on Monitor. Be aware that your  
       interface may be appended with mon. Ensure you use the new name for your interface.
 
 
@@ -60,7 +60,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
      - Next, note the MAC Address of your router. 
 
-     - Execute the command `sudo airodump-ng [YOUR INTERFACE].`
+     - Execute the command `sudo airodump-ng [YOUR INTERFACE]`.
 
      - Pay attention to the rightmost column (ESSID). 
        Begin searching for the name of your network in the ESSID column. 
@@ -91,13 +91,16 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
 
 5. Deauthentication
-
+   - Select a MAC address from a device you have consent to use that is connected to the network. You can acquire the MAC
+     either by retrieving it from the participating device's settings or identifying the specific one under 
+     the "STATION" column as you monitor traffic connected to your access point. Take note of this MAC.
+   
    - Ctrl+c to cancel your network monitoring. 
 
    - Open a second terminal session. 
 
-   - In the second terminal session, execute the command `sudo aireplay-ng --deauth 1 -a [MAC FROM LISTING] [YOUR INTERFACE]`
-     This command will broadcast a single deauthentication packet across devices on your network. 
+   - In the second terminal session, execute the command `sudo aireplay-ng --deauth 1 -a [MAC FROM LISTING] -c [MAC OF PARTICIPATING DEVICE] [YOUR INTERFACE]`
+     This command will send a single deauthentication packet to the participating device. 
 
    - Take note of the channel in use.
 
@@ -117,7 +120,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
 
      Execute command: 
 
-    `sudo airodump-ng --bssid [MAC FROM LISTING] -c [CHANNEL NUMBER]-w [PATHNAME TO LOG CREATION] [YOUR INTERFACE]`
+    `sudo airodump-ng --bssid [MAC FROM LISTING] -c [CHANNEL NUMBER] -w [PATHNAME TO LOG CREATION] [YOUR INTERFACE]`
 
 
      Example: sudo airodump-ng --bssid  FA:32:2E:2C:D4:3A -c 10 -w /home/kali/Desktop/capture wlan0mon
@@ -141,7 +144,7 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
      Take note of the location.
     - Return to your second terminal. 
 
-    - Execute the command 'sudo aireplay-ng --deauth 0 -a [MAC FROM LISTING] [YOUR INTERFACE]'. You may receive an error reading
+    - Execute the command `sudo aireplay-ng --deauth 5 -a [MAC FROM LISTING] -c [MAC OF PARTICIPATING DEVICE] [YOUR INTERFACE]`. You may receive an error reading
       similar to "wlan0mon is on channel 10, but the AP uses channel 6." This means the channel switched, and we'll have to 
       return to terminal one, cancel the monitoring (Ctrl+C), and re-execute with the new channel number in place of the old.
       You'll know the command is executed successfully when you see output similar to:
@@ -149,14 +152,15 @@ Best Practices: Always conduct wireless audits in a controlled laboratory enviro
       Example:
 
 
-      Sending DeAuth (code 7) to broadcast -- BSSID: [FA:32:2E:2C:D4:3A]
+      Sending 64 directed DeAuth (code 7). STMAC: [MAC OF PARTICIPATING DEVICE]
 
 
     - Quickly return to the first terminal and observe the empty spot. 
     - Await this text:
 
        WPA handshake: [MAC FROM LISTING]
-
-    - Once you see this, you may hit Ctrl+c on both terminals to stop the monitoring and broadcasting.
+    - Rerun the command if it does not appear. If it continues to fail to appear, then consider using the MAC address of
+      another device you have permission to use.
+    - Once you see this, you may hit Ctrl+c on both terminals to stop the monitoring and the deauth.
 
 You have successfully captured a WPA Handshake.
